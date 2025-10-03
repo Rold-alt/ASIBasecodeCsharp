@@ -6,6 +6,8 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.EntityFrameworkCore;
 
 var appBuilder = WebApplication.CreateBuilder(new WebApplicationOptions
 {
@@ -25,6 +27,10 @@ appBuilder.Logging
 
 var configurer = new StartupConfigurer(appBuilder.Configuration);
 configurer.ConfigureServices(appBuilder.Services);
+
+// Register DbContext for dependency injection
+appBuilder.Services.AddDbContext<AsiBasecodeDBContext>(options =>
+    options.UseSqlServer(appBuilder.Configuration.GetConnectionString("DefaultConnection")));
 
 var app = appBuilder.Build();
 

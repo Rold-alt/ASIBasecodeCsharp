@@ -12,5 +12,8 @@ namespace ASI.Basecode.Data.Interfaces
         List<Book> ViewBooks();
 
         void AddBook(Book book);
+        Book GetBookById(int id);
+        void UpdateBook(Book book);
+        void DeleteBook(int id);
     }
 }
